@@ -24,4 +24,8 @@ prefix.
 - Never edit `prisma/migrations/**`. Wrong migration → new migration. Procedure: the
   **prisma-migration** skill.
 - Schema change → `pnpm db:migrate` → `pnpm api:generate` (API must be running). In that order.
+- The `nestjs*` skills are Nest's official ones, vendored — never edit them; update with
+  `npx @nestjs/skills add --dir .claude/skills` from `apps/api`. **This repo's rules win over
+  them**: Prisma (not Drizzle/TypeORM), `class-validator` DTOs (not Zod), our own `src/auth/` (not
+  `@nestjs/authentication`), pnpm (not npm). Switching any of these is a feature, not a side effect.
 - Secrets come from `process.env`, and every new var goes in `.env.example`.

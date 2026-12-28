@@ -22,3 +22,4 @@ a lint run, and after an ADR lands. Rules: [[AGENTS]].
 - [[2026-10-19]]
 - [[2026-10-20]]
 - [[2026-11-20]]
+- [[2026-12-28]]

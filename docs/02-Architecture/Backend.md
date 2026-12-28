@@ -50,7 +50,9 @@ parsers itself instead of letting Nest install them globally.
   nullable column needs `@ApiProperty({ type: String, nullable: true })`.
 - Never edit `prisma/migrations/**`. A wrong migration is fixed by a new migration.
 
-Full procedures: the `nest-module` and `prisma-migration` skills.
+Full procedures: the `nest-module` and `prisma-migration` skills. The `nestjs*` skills beside them are
+Nest's official ones (`@nestjs/skills`), general framework knowledge; where they disagree with this
+repo, the repo wins.
 
 ## Features touching this app
 
