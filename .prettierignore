@@ -6,3 +6,5 @@ packages/api-client/src/schema.d.ts
 apps/api/prisma/migrations
 .git
 .githooks
+# Vendored from @nestjs/skills; formatting it would make every update a noisy diff.
+apps/api/.claude/skills/nestjs*
