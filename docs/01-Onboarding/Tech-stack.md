@@ -23,11 +23,11 @@ the lockfile is right and this page is stale.
 NestJS 12, Prisma 6, Postgres 17, `@nestjs/swagger` for the OpenAPI spec, `class-validator` for
 input, vitest for tests. Two versions here sit behind npm `latest` on purpose:
 
-- **TypeScript 6, not 7.** The Nest 12 CLI bundles TypeScript 6 and `@nestjs/swagger` 12 accepts
-  `^5.5 || ^6`; decorator metadata is load-bearing in Nest. `apps/web` is on 7 because nothing
-  there needs the compiler's JavaScript API.
-- **Prisma 6, not 7.** `@adminjs/prisma` 5 accepts `@prisma/client ^5 || ^6` and reads
-  `Prisma.dmmf` to build [[Admin-Panel]]. Prisma moves when AdminJS ships an adapter for 7.
+- **TypeScript 6, not 7.** The Nest CLI still bundles TypeScript `~6.0` and drives its compiler API;
+  decorator metadata is load-bearing in Nest. (`@nestjs/swagger` 12.2 already accepts 7, so the CLI
+  is the last blocker.) `apps/web` is on 7 because nothing there needs that API.
+- **Prisma 6, not 7 or 8.** `@adminjs/prisma` 5 accepts `@prisma/client ^5 || ^6` and reads
+  `Prisma.dmmf` to build [[Admin-Panel]]. Prisma moves when AdminJS ships a newer adapter.
 
 Every `@nestjs/*` package is ESM-only since 12. The API still compiles to CommonJS and loads them
 through Node's `require(esm)`, which is why the tests run on vitest rather than Jest. `prisma
@@ -54,6 +54,9 @@ ESM-only and the dynamic `import()` that loads it must survive compilation.
 
 React 19, Vite 8, TypeScript 7, Redux Toolkit + RTK Query, SCSS modules, `react-router` 8, `clsx`,
 `react-hot-toast`, `react-loading-skeleton`, vitest + Testing Library.
+
+**Sass stays on 1.x**: Vite 8 declares `sass ^1.70` as its peer. Sass 2 waits for a Vite that accepts
+it.
 
 ## packages/api-client
 
